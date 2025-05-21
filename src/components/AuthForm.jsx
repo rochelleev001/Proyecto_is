@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext'; // Ajusta la ruta según tu estructura
+import { useAuth } from '../context/AuthContext';
 
 const AuthForm = ({ type }) => {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
-    name: type === 'register' ? '' : undefined // solo se usa en registro
+    name: type === 'register' ? '' : undefined
   });
 
   const { login, register } = useAuth();
@@ -22,6 +22,17 @@ const AuthForm = ({ type }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // 🔧 Validación local para pruebas sin backend
+    // Puedes eliminar este bloque si ya tienes el backend funcionando
+    const dummyEmail = 'admin@test.com';
+    const dummyPassword = 'admin123';
+    if (type === 'login' && formData.email === dummyEmail && formData.password === dummyPassword) {
+      const dummyUser = { name: 'Admin Test', email: dummyEmail };
+      login('dummy-token', dummyUser); // Token falso
+      return; // Salimos sin hacer fetch
+    }
+
+    // 👇 Código real para cuando está corriendo el backend
     const url = type === 'register'
       ? 'http://localhost:5001/register'
       : 'http://localhost:5001/login';
@@ -41,7 +52,6 @@ const AuthForm = ({ type }) => {
 
       if (response.ok) {
         alert(data.message);
-
         if (type === 'login') {
           login(data.token, data.user);
         } else {
@@ -60,7 +70,6 @@ const AuthForm = ({ type }) => {
     <div className="auth-form">
       <h2>{type === 'login' ? 'Iniciar Sesión' : 'Registro'}</h2>
       <form onSubmit={handleSubmit}>
-        {/* Campo adicional si es registro */}
         {type === 'register' && (
           <div className="form-group">
             <label>Nombre completo</label>
@@ -74,7 +83,6 @@ const AuthForm = ({ type }) => {
           </div>
         )}
 
-        {/* Campo email */}
         <div className="form-group">
           <label>Email</label>
           <input
@@ -86,7 +94,6 @@ const AuthForm = ({ type }) => {
           />
         </div>
 
-        {/* Campo contraseña */}
         <div className="form-group">
           <label>Contraseña</label>
           <input
@@ -104,7 +111,6 @@ const AuthForm = ({ type }) => {
         </button>
       </form>
 
-      {/* Enlace inferior condicional */}
       {type === 'login' && (
         <div style={{ textAlign: 'right', marginTop: '10px' }}>
           <span>¿No tienes una cuenta? </span>
