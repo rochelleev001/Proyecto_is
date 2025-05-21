@@ -1,17 +1,16 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-
+import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext'; // Ajusta la ruta según tu estructura
 
 const AuthForm = ({ type }) => {
-
   const [formData, setFormData] = useState({
     email: '',
     password: '',
-    name: type === 'register' ? '' : undefined  // solo se usa en registro
+    name: type === 'register' ? '' : undefined // solo se usa en registro
   });
 
+  const { login, register } = useAuth();
   const navigate = useNavigate();
-
 
   const handleChange = (e) => {
     setFormData({
@@ -20,17 +19,13 @@ const AuthForm = ({ type }) => {
     });
   };
 
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    //  URL del microservicio backend según el tipo de formulario
-    // ESTE ES EL PUNTO QUE CAMBIA SI MIGRA A LA NUBE
     const url = type === 'register'
       ? 'http://localhost:5001/register'
       : 'http://localhost:5001/login';
 
-    // Construye el cuerpo JSON de la petición (sin nombre si es login)
     const payload = type === 'register'
       ? { name: formData.name, email: formData.email, password: formData.password }
       : { email: formData.email, password: formData.password };
@@ -38,9 +33,7 @@ const AuthForm = ({ type }) => {
     try {
       const response = await fetch(url, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
 
@@ -49,25 +42,14 @@ const AuthForm = ({ type }) => {
       if (response.ok) {
         alert(data.message);
 
-        // Si es login, guarda el token JWT y datos del usuario en localStorage
         if (type === 'login') {
-          if (data.token) {
-            localStorage.setItem('token', data.token); //Se guarda el token
-          }
-          if (data.user) {
-            localStorage.setItem('user', JSON.stringify(data.user));
-          }
+          login(data.token, data.user);
         } else {
-          // En registro, guarda el email como referencia
-          localStorage.setItem('user', JSON.stringify({ email: formData.email }));
+          register(formData.email);
         }
-
-        // Redirige al dashboard tras login o registro exitoso
-        navigate('/dashboard');
       } else {
         alert(data.message || 'Ocurrió un error inesperado.');
       }
-
     } catch (error) {
       console.error('Error en la solicitud:', error);
       alert('Error al conectar con el servidor');
@@ -121,6 +103,25 @@ const AuthForm = ({ type }) => {
           {type === 'login' ? 'Iniciar Sesión' : 'Registrarse'}
         </button>
       </form>
+
+      {/* Enlace inferior condicional */}
+      {type === 'login' && (
+        <div style={{ textAlign: 'right', marginTop: '10px' }}>
+          <span>¿No tienes una cuenta? </span>
+          <Link to="/register" style={{ color: '#007bff', textDecoration: 'underline' }}>
+            Regístrate
+          </Link>
+        </div>
+      )}
+
+      {type === 'register' && (
+        <div style={{ textAlign: 'right', marginTop: '10px' }}>
+          <span>¿Ya tienes una cuenta? </span>
+          <Link to="/login" style={{ color: '#007bff', textDecoration: 'underline' }}>
+            Inicia sesión
+          </Link>
+        </div>
+      )}
     </div>
   );
 };

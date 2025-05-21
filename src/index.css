@@ -299,3 +299,19 @@ body::before {
   background-color: rgba(255, 243, 226, 0.3);
   z-index: -1; /* Debe estar detrás del contenido pero sobre el fondo */
 }
+
+
+/* Para el botón de cerrar sesión */
+.btn-link {
+  background: none;
+  border: none;
+  color: #D94F4F(100% 0.01 296.81 / 0.5);
+  padding: 8px 15px;
+  text-decoration: none;
+}
+
+.btn-link:hover {
+  color: white;
+  text-decoration: none;
+}
+

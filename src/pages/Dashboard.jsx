@@ -1,27 +1,24 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext'; // Ajusta la ruta si es necesario
 
 const Dashboard = () => {
   const navigate = useNavigate();
-  
+  const { user, logout, isAuthenticated } = useAuth();
+
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem('user'));
-    if (!user) {
+    // Si el usuario no está autenticado, redirigir al login
+    if (!isAuthenticated) {
       navigate('/login');
     }
-  }, [navigate]);
-
-  const user = JSON.parse(localStorage.getItem('user'));
+  }, [isAuthenticated, navigate]);
 
   return (
     <div className="dashboard">
-      <h1>Bienvenido, {user?.name || 'Usuario'}</h1>
+      <h1>Bienvenido, {user?.name || user?.email || 'Usuario'}</h1>
       <p>Aquí podrás ver y gestionar tus talleres inscritos.</p>
       <button 
-        onClick={() => {
-          localStorage.removeItem('user');
-          navigate('/login');
-        }}
+        onClick={logout}
         className="btn btn-danger"
       >
         Cerrar Sesión
