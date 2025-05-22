@@ -99,7 +99,7 @@ const Talleres = () => {
               <p><strong>Fecha:</strong> {taller.fecha}</p>
               <p><strong>Precio:</strong> Q{taller.precio.toFixed(2)}</p>
               <p><strong>Cupo:</strong> {taller.cupo_disponible ? 'Disponible' : 'Lleno'}</p>
-              <Link to={`/taller/${taller.id}`} className="btn btn-pagar">Ver Detalle</Link>
+             <Link to={`/taller/${taller.id}`} className="btn btn-pagar">Ver Detalle</Link>
             </div>
           ))
         ) : (
