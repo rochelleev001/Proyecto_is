@@ -5,71 +5,79 @@ import '../index.css';
 
 const Talleres = () => {
   const [talleres, setTalleres] = useState([]);
-  const [filtroCategoria, setFiltroCategoria] = useState('Todas'); // <-- AQUÍ SE COLOCA
+  const [filtroCategoria, setFiltroCategoria] = useState('Todas');
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Simula llamada al backend
   useEffect(() => {
     const fetchTalleres = async () => {
-      const data = [
-        {
-          id: 0,
-          title: "Taller de Pasta Italiana",
-          description: "Aprende a hacer pasta italiana auténtica desde cero.",
-          date: "15 de junio, 2025",
-          precio: "Q500.00",
-          duracion: "4 horas",
-          instructor: "Chef Giovanni",
-          categoria: "Cocina Internacional"
-        },
-        {
-          id: 1,
-          title: "Cocina Mexicana Tradicional",
-          description: "Aprende a preparar auténticos tacos al pastor, mole poblano y guacamole.",
-          date: "10 de julio, 2025",
-          precio: "Q600.00",
-          duracion: "5 horas",
-          instructor: "Chef María",
-          categoria: "Cocina Internacional"
-        },
-        {
-          id: 2,
-          title: "Creación de Chocolate Artesanal",
-          description: "Desde el tostado de granos de cacao hasta la creación de barras y trufas.",
-          date: "5 de agosto, 2025",
-          precio: "Q700.00",
-          duracion: "6 horas",
-          instructor: "Chef Carlos",
-          categoria: "Repostería Creativa"
-        },
-        {
-          id: 3,
-          title: "Cocina Vegetariana Saludable",
-          description: "Aprende a preparar platillos nutritivos y deliciosos.",
-          date: "20 de agosto, 2025",
-          precio: "Q550.00",
-          duracion: "3 horas",
-          instructor: "Chef Ana",
-          categoria: "Alimentación Saludable"
+      try {
+        setIsLoading(true);
+        setError(null);
+        
+        const url =
+          filtroCategoria === 'Todas'
+            ? 'http://localhost:5002/talleres'
+            : `http://localhost:5002/talleres?categoria=${encodeURIComponent(filtroCategoria)}`;
+
+        const response = await fetch(url);
+        
+        if (!response.ok) {
+          throw new Error(`Error HTTP: ${response.status}`);
         }
-      ];
-      setTalleres(data);
+        
+        const data = await response.json();
+        setTalleres(data);
+      } catch (error) {
+        console.error('Error al obtener los talleres:', error);
+        setError(error.message);
+      } finally {
+        setIsLoading(false);
+      }
     };
 
     fetchTalleres();
-  }, []);
+  }, [filtroCategoria]);
+
+  // Componente Skeleton para carga
+  const TallerSkeleton = () => (
+    <div className="taller-card skeleton">
+      <div className="skeleton-title"></div>
+      <div className="skeleton-line"></div>
+      <div className="skeleton-line"></div>
+      <div className="skeleton-line"></div>
+      <div className="skeleton-line"></div>
+      <div className="skeleton-button"></div>
+    </div>
+  );
+
+  if (error) {
+    return (
+      <div className="talleres-container">
+        <h1 className="titulo-pagina">Talleres Disponibles</h1>
+        <div className="error-message">
+          <p>Ocurrió un error al cargar los talleres: {error}</p>
+          <button onClick={() => window.location.reload()} className="btn btn-pagar">
+            Reintentar
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="talleres-container">
       <h1 className="titulo-pagina">Talleres Disponibles</h1>
-      
+
       {/* Selector de categorías */}
       <div className="filtros-container">
         <label htmlFor="categoria-filtro">Filtrar por categoría:</label>
-        <select 
+        <select
           id="categoria-filtro"
           value={filtroCategoria}
           onChange={(e) => setFiltroCategoria(e.target.value)}
           className="filtro-select"
+          disabled={isLoading}
         >
           <option value="Todas">Todas las categorías</option>
           <option value="Cocina Internacional">Cocina Internacional</option>
@@ -78,32 +86,23 @@ const Talleres = () => {
         </select>
       </div>
 
-      {/* Listado de talleres filtrados */}
+      {/* Listado de talleres */}
       <div className="talleres-grid">
-        {talleres
-          .filter(taller => 
-            filtroCategoria === 'Todas' || 
-            taller.categoria === filtroCategoria
-          )
-          .map(taller => (
+        {isLoading ? (
+          // Mostrar skeletons mientras carga
+          [...Array(4)].map((_, index) => <TallerSkeleton key={index} />)
+        ) : talleres.length > 0 ? (
+          talleres.map((taller) => (
             <div key={taller.id} className="taller-card">
-              <h2>{taller.title}</h2>
+              <h2>{taller.nombre}</h2>
               <p><strong>Categoría:</strong> {taller.categoria}</p>
-              <p><strong>Descripción:</strong> {taller.description}</p>
-              <p><strong>Fecha:</strong> {taller.date}</p>
-              <p><strong>Duración:</strong> {taller.duracion}</p>
-              <p><strong>Instructor:</strong> {taller.instructor}</p>
-              <p><strong>Precio:</strong> {taller.precio}</p>
+              <p><strong>Fecha:</strong> {taller.fecha}</p>
+              <p><strong>Precio:</strong> Q{taller.precio.toFixed(2)}</p>
+              <p><strong>Cupo:</strong> {taller.cupo_disponible ? 'Disponible' : 'Lleno'}</p>
               <Link to={`/taller/${taller.id}`} className="btn btn-pagar">Ver Detalle</Link>
             </div>
           ))
-        }
-
-        {/* Mensaje cuando no hay talleres */}
-        {talleres.filter(taller => 
-          filtroCategoria === 'Todas' || 
-          taller.categoria === filtroCategoria
-        ).length === 0 && (
+        ) : (
           <div className="sin-talleres">
             <p>No hay talleres disponibles en la categoría seleccionada.</p>
           </div>

@@ -26,6 +26,7 @@ body::before {
   padding: 20px;
 }
 
+/*================ POSIBLEMENTE AUTH ================*/
 .auth-form {
   position: relative; /* Asegura que esté sobre el pseudo-elemento */
   z-index: 1;
@@ -106,6 +107,7 @@ body::before {
   line-height: 1.2; 
 }
 
+/*================ BARRA DE NAVEGACION ================ */
 .navbar {
   background-color: #343a40 !important;
   padding: 0.2rem 0.5rem !important; 
@@ -141,6 +143,9 @@ body::before {
   background-color: #495057 !important;
   font-weight: 500;
 }
+
+
+/* ================ PAGINA DE HOME ================*/
 .home-header {
   text-align: center;
   margin: 40px 0;
@@ -305,7 +310,7 @@ body::before {
 .btn-link {
   background: none;
   border: none;
-  color: #D94F4F(100% 0.01 296.81 / 0.5);
+  color: #bc3883(100% 0.01 296.81 / 0.5);
   padding: 8px 15px;
   text-decoration: none;
 }
@@ -348,6 +353,7 @@ body::before {
 .btn-pagar {
   background-color: #28a745 !important;
 }
+
 
 /* ============ ESTILOS PARA PAGO ============ */
 .pago-container {
@@ -510,7 +516,7 @@ body::before {
 
 
 
-/*--------MOSTRAR DETALLE DE TALLER------------------*/
+/*-----------MOSTRAR DETALLE DE TALLER------------------*/
 
 .taller-detalle-wrapper {
   display: flex;
@@ -648,3 +654,215 @@ body::before {
   margin-top: 1rem;
 }
 
+
+
+/* ============================================= */
+/* ESTILOS PARA SKELETON LOADING (ESQUELETOS DE CARGA) */
+/* ============================================= */
+
+/**
+ * Contenedor principal del skeleton que simula una card de taller
+ * - Fondo gris claro como base
+ * - Bordes redondeados para coincidir con el diseño real
+ * - Padding interno similar a las cards verdaderas
+ * - Altura mínima para mantener consistencia
+ */
+.taller-card.skeleton {
+  background: #f0f0f0;
+  border-radius: 8px;
+  padding: 16px;
+  min-height: 250px;
+}
+
+/**
+ * Elemento que simula el título del taller en carga
+ * - Altura similar a un h2 real
+ * - Ancho del 80% para simular texto de longitud variable
+ * - Color ligeramente más oscuro que el fondo
+ * - Margen inferior para separación
+ */
+.skeleton-title {
+  height: 24px;
+  width: 80%;
+  background: #e0e0e0;
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+
+/**
+ * Línea genérica del skeleton que simula texto
+ * - Altura estándar para líneas de texto
+ * - Ancho completo (se puede modificar según necesidad)
+ * - Mismo color que otros elementos skeleton
+ * - Margen inferior para separación entre líneas
+ */
+.skeleton-line {
+  height: 16px;
+  width: 100%;
+  background: #e0e0e0;
+  margin-bottom: 8px;
+  border-radius: 4px;
+}
+
+/**
+ * Tercera línea específica con menor ancho
+ * - Simula contenido más corto (como precios o fechas)
+ */
+.skeleton-line:nth-child(3) {
+  width: 60%;
+}
+
+/**
+ * Elemento que simula el botón en estado de carga
+ * - Dimensiones similares al botón real
+ * - Posicionamiento con margen superior
+ * - Bordes redondeados como el botón verdadero
+ */
+.skeleton-button {
+  height: 36px;
+  width: 120px;
+  background: #e0e0e0;
+  margin-top: 16px;
+  border-radius: 4px;
+}
+
+/* ============================================= */
+/* ESTILOS PARA MENSAJES DE ERROR */
+/* ============================================= */
+
+/**
+ * Contenedor del mensaje de error
+ * - Fondo rojo claro para destacar
+ * - Padding generoso para legibilidad
+ * - Bordes redondeados y sutil borde rojo
+ * - Centrado de contenido
+ * - Margen vertical para separación
+ */
+.error-message {
+  background: #ffebee;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+  text-align: center;
+  border: 1px solid #ffcdd2;
+}
+
+/**
+ * Texto del mensaje de error
+ * - Color rojo oscuro para contraste
+ * - Margen inferior para separar del botón (si existe)
+ */
+.error-message p {
+  color: #d32f2f;
+  margin-bottom: 15px;
+}
+
+/* ============================================= */
+/* ESTILOS PARA FILTRO DESHABILITADO DURANTE CARGA */
+/* ============================================= */
+
+.filtro-select:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ============================================= */
+/* MEDIA QUERIES PARA DISEÑO RESPONSIVE */
+/* ============================================= */
+
+@media (max-width: 768px) {
+  /**
+   * Ajustes para tablets:
+   * - Reducir margenes internos
+   * - Ajustar tamaño de skeletons para pantallas medianas
+   */
+  .taller-card.skeleton {
+    padding: 14px;
+    min-height: 230px;
+  }
+  
+  .skeleton-title {
+    height: 22px;
+    margin-bottom: 14px;
+  }
+  
+  .skeleton-line {
+    height: 14px;
+    margin-bottom: 7px;
+  }
+  
+  .skeleton-button {
+    height: 34px;
+    width: 110px;
+  }
+  
+  .error-message {
+    padding: 16px;
+    margin: 16px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  /**
+   * Ajustes para móviles:
+   * - Espaciados más compactos
+   * - Elementos de skeleton más pequeños
+   * - Mensajes de error con menos padding
+   */
+  .taller-card.skeleton {
+    padding: 12px;
+    min-height: 200px;
+  }
+  
+  .skeleton-title {
+    height: 20px;
+    width: 70%;
+    margin-bottom: 12px;
+  }
+  
+  .skeleton-line {
+    height: 12px;
+    margin-bottom: 6px;
+  }
+  
+  .skeleton-line:nth-child(3) {
+    width: 50%;
+  }
+  
+  .skeleton-button {
+    height: 32px;
+    width: 100px;
+    margin-top: 12px;
+  }
+  
+  .error-message {
+    padding: 12px;
+    margin: 12px 0;
+    font-size: 0.9rem;
+  }
+  
+  .error-message p {
+    margin-bottom: 12px;
+  }
+}
+
+/* ============================================= */
+/* ANIMACIONES PARA MEJORAR EXPERIENCIA DE CARGA */
+/* ============================================= */
+
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+
+.taller-card.skeleton,
+.skeleton-title,
+.skeleton-line,
+.skeleton-button {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
