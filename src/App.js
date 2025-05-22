@@ -7,6 +7,8 @@ import Dashboard from './pages/Dashboard';
 import TallerDetalle from './pages/TallerDetalle';
 import Pago from './pages/Pago'; // 1. Importa el nuevo componente
 import videoFondo from './Pinterest.mp4';
+import Talleres from './pages/Talleres'; // 👈 Nuevo componente de talleres
+
 
 
 function App() {
@@ -29,6 +31,10 @@ function App() {
               <Route path="/register" element={isAuthenticated ? <Navigate to="/dashboard" /> : <Register />} />
               <Route path="/" element={<Navigate to="/login" />} />
               <Route path="/dashboard" element={isAuthenticated ? <Dashboard /> : <Navigate to="/login" />} />
+              <Route 
+                path="/workshops" 
+                element={isAuthenticated ? <Talleres /> : <Navigate to="/login" />} 
+              />
               <Route path="/taller/:id" element={<TallerDetalle />} />
               
               {/* 2. Nueva ruta de pagos protegida */}

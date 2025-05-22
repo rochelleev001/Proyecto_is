@@ -36,3 +36,134 @@
     transform: rotate(360deg);
   }
 }
+
+
+/*---------EXPLORAR TALLERES (LISTADO DE TALLERES)------*/
+
+.talleres-container {
+  padding: 2rem;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.titulo-pagina {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.talleres-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.taller-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+.taller-card:hover {
+  transform: translateY(-5px);
+}
+
+.taller-card h2 {
+  margin-bottom: 0.5rem;
+  color: #ffdd57;
+}
+
+.taller-card p {
+  margin: 0.3rem 0;
+}
+
+.btn-pagar {
+  margin-top: 1rem;
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  background-color: #28a745;
+  color: white;
+  text-decoration: none;
+  border-radius: 5p
+}
+
+
+
+/* MOSTRAR DETALLE DE TALLER*/
+
+.taller-detalle-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  color: #fff;
+}
+
+.taller-detalle-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 15px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.taller-detalle-card h1 {
+  margin-bottom: 1rem;
+  color: #ffdd57;
+  font-size: 1.8rem;
+}
+
+.taller-detalle-card p {
+  margin: 0.5rem 0;
+}
+
+.botones-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.6rem 1.2rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-regresar {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-pagar {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-regresar:hover {
+  background-color: #5a6268;
+}
+
+.btn-pagar:hover {
+  background-color: #218838;
+}
+
+@media (max-width: 600px) {
+  .taller-detalle-card {
+    padding: 1.5rem;
+  }
+
+  .taller-detalle-card h1 {
+    font-size: 1.4rem;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
