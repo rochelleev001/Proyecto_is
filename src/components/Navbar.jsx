@@ -18,7 +18,7 @@ const Navbar = () => {
       {/* Barra de navegación principal */}
       <nav className="navbar navbar-expand-lg navbar-dark">
         <div className="container">
-          <div className="navbar-nav mx-auto">
+          <div className="navbar-nav">
             {/*
               Renderizado condicional basado en el estado de autenticación
               Cuando isAuthenticated es true, muestra los enlaces para usuarios logueados
