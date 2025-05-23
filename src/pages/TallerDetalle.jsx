@@ -51,7 +51,7 @@ const TallerDetalle = () => {
             Regresar
           </button>
           <button onClick={() => navigate(`/pago/${taller.id}`)} className="btn btn-pagar">
-            Pagar
+            Reservar
           </button>
         </div>
       </div>
