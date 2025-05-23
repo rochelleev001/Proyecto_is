@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import '../index.css';
+import DetalleReservaModal from '../components/DetalleReservaModal';
 
 const Reservas = () => {
   const [reservas, setReservas] = useState([]);
@@ -9,7 +10,8 @@ const Reservas = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  const navigate = useNavigate();
+  const [modalAbierto, setModalAbierto] = useState(false);
+  const [reservaSeleccionada, setReservaSeleccionada] = useState(null);
 
   // Simulamos la obtención de reservas del usuario
   useEffect(() => {
@@ -18,7 +20,7 @@ const Reservas = () => {
         setIsLoading(true);
         setError(null);
         
-        // 1. Primero obtenemos los talleres
+        // 1. Obtenemos los talleres
         const talleresResponse = await fetch(
           'https://microservicio-taller-660835726359.northamerica-northeast1.run.app/talleres'
         );
@@ -30,8 +32,7 @@ const Reservas = () => {
         const talleresData = await talleresResponse.json();
         setTalleres(talleresData);
         
-        // 2. Luego simulamos las reservas del usuario (en un sistema real, esto vendría de otro endpoint)
-        // Aquí asociamos cada reserva con un taller existente
+        // 2. Simulamos las reservas del usuario
         const mockReservas = [
           {
             id: 1,
@@ -82,29 +83,28 @@ const Reservas = () => {
       nombre: taller.nombre || 'Taller no disponible',
       categoria: taller.categoria,
       precio: taller.precio || 0,
-      duracion: '2 horas', // Podrías añadir este campo a tu modelo de talleres
-      instructor: 'Instructor Principal', // Podrías añadir este campo a tu modelo de talleres
       descripcion: taller.descripcion || 'Descripción no disponible',
+      fecha_inicio: taller.fecha_inicio || 'No especificada',
+      fecha_final: taller.fecha_final || 'No especificada',
       cupo_disponible: taller.cupo_disponible
     };
   });
 
   const filteredReservas = reservasCompletas.filter(reserva => {
-    // Filtro por estado
     const filterMatch = 
       filter === 'todas' || 
       (filter === 'activas' && reserva.estadoReserva === 'Confirmada') ||
       (filter === 'pasadas' && reserva.estadoReserva === 'Completada') ||
       (filter === 'canceladas' && reserva.estadoReserva === 'Cancelada');
     
-    // Búsqueda por nombre
     const searchMatch = reserva.nombre.toLowerCase().includes(searchTerm.toLowerCase());
     
     return filterMatch && searchMatch;
   });
 
-  const handleVerDetalle = (id) => {
-    navigate(`/reserva/${id}`);
+  const handleVerDetalle = (reserva) => {
+    setReservaSeleccionada(reserva);
+    setModalAbierto(true);
   };
 
   // Componente Skeleton para carga
@@ -178,7 +178,6 @@ const Reservas = () => {
             <div 
               key={reserva.id} 
               className="taller-card reserva-card"
-              onClick={() => handleVerDetalle(reserva.id)}
             >
               <h2>{reserva.nombre}</h2>
               <p><strong>Categoría:</strong> {reserva.categoria}</p>
@@ -194,11 +193,24 @@ const Reservas = () => {
               </div>
               
               <p><strong>Precio:</strong> Q{reserva.precio.toFixed(2)}</p>
-              <button className="btn btn-pagar">Ver detalles</button>
+              <button 
+                className="btn btn-pagar"
+                onClick={() => handleVerDetalle(reserva)}
+              >
+                Ver detalles
+              </button>
             </div>
           ))
         )}
       </div>
+
+      {/* Modal de detalles */}
+      {modalAbierto && (
+        <DetalleReservaModal 
+          reserva={reservaSeleccionada} 
+          onClose={() => setModalAbierto(false)} 
+        />
+      )}
     </div>
   );
 };
