@@ -1,6 +1,8 @@
 // src/pages/TallerDetalle.jsx
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import ConfirmReserva from '../components/ConfirmReserva';
+import ReservaExitosa from '../components/ReservaExitosa';
 import '../index.css';
 
 const TallerDetalle = () => {
@@ -8,6 +10,9 @@ const TallerDetalle = () => {
   const navigate = useNavigate();
   const [taller, setTaller] = useState(null);
   const [error, setError] = useState(null);
+  const [showConfirmacion, setShowConfirmacion] = useState(false);
+  const [isReserving, setIsReserving] = useState(false);
+  const [reservaExitosa, setReservaExitosa] = useState(false);
 
   useEffect(() => {
     const fetchTaller = async () => {
@@ -26,17 +31,50 @@ const TallerDetalle = () => {
     fetchTaller();
   }, [id]);
 
+  const handleReservar = async () => {
+    setIsReserving(true);
+    try {
+      const response = await fetch(
+        'https://microservicio-taller-660835726359.northamerica-northeast1.run.app/reservas',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('token')}`
+          },
+          body: JSON.stringify({
+            taller_id: id,
+            fecha_reserva: new Date().toISOString()
+          })
+        }
+      );
+
+      if (!response.ok) throw new Error('Error al reservar');
+      
+      setReservaExitosa(true);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsReserving(false);
+      setShowConfirmacion(false);
+    }
+  };
+
   if (error) {
-    return <div className="taller-no-encontrado">{error}</div>;
+    return <div className="error-message">{error}</div>;
   }
 
   if (!taller) {
-    return <div className="cargando">Cargando...</div>;
+    return <div className="loading">Cargando...</div>;
+  }
+
+  if (reservaExitosa) {
+    return <ReservaExitosa tallerNombre={taller.nombre} />;
   }
 
   return (
-    <div className="taller-detalle-wrapper">
-      <div className="taller-detalle-card">
+    <div className="taller-detalle-container">
+      <div className="taller-card">
         <h1>{taller.nombre}</h1>
         <p><strong>Descripción:</strong> {taller.descripcion}</p>
         <p><strong>Fecha de inicio:</strong> {taller.fecha_inicio}</p>
@@ -46,14 +84,27 @@ const TallerDetalle = () => {
         <p><strong>Categoría:</strong> {taller.categoria}</p>
         <p><strong>Precio:</strong> Q{taller.precio}</p>
 
-        <div className="botones-container">
+        <div className="taller-botones">
           <button onClick={() => navigate(-1)} className="btn btn-regresar">
             Regresar
           </button>
-          <button onClick={() => navigate(`/pago/${taller.id}`)} className="btn btn-pagar">
-            Reservar
+          <button 
+            onClick={() => setShowConfirmacion(true)} 
+            className="btn btn-reservar"
+            disabled={!taller.cupo_disponible}
+          >
+            {taller.cupo_disponible ? 'Reservar' : 'Cupo Agotado'}
           </button>
         </div>
+
+        {showConfirmacion && (
+          <ConfirmReserva
+            tallerNombre={taller.nombre}
+            tallerId={taller.id}
+            onCancel={() => setShowConfirmacion(false)}
+            isProcessing={isReserving}
+          />
+        )}
       </div>
     </div>
   );

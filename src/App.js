@@ -36,6 +36,8 @@ function App() {
                 element={isAuthenticated ? <Talleres /> : <Navigate to="/login" />} 
               />
               <Route path="/taller/:id" element={<TallerDetalle />} />
+
+            
               
               {/* 2. Nueva ruta de pagos protegida */}
               <Route 

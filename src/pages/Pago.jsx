@@ -1,31 +1,36 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import '../index.css';
 
 const Pago = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [pagoCompletado, setPagoCompletado] = useState(false);
+  const [taller, setTaller] = useState(null);
+  const [error, setError] = useState(null);
   const [datosTarjeta, setDatosTarjeta] = useState({
     numero: '',
     vencimiento: '',
     cvv: '',
-    direccion: '' // Nuevo campo añadido
+    direccion: ''
   });
 
-  // Datos de ejemplo del taller
-  const talleres = [
-    {
-      id: 0,
-      title: "Taller de Pasta Italiana",
-      date: "15 de junio, 2025",
-      precio: "Q500.00",
-      instructor: "Chef Giovanni"
-    },
-    // ... otros talleres
-  ];
+  useEffect(() => {
+    const fetchTaller = async () => {
+      try {
+        const response = await fetch(`https://microservicio-taller-660835726359.northamerica-northeast1.run.app/talleres/${id}`);
+        if (!response.ok) {
+          throw new Error('Taller no encontrado');
+        }
+        const data = await response.json();
+        setTaller(data);
+      } catch (err) {
+        setError(err.message);
+      }
+    };
 
-  const taller = talleres.find(t => t.id === parseInt(id));
+    fetchTaller();
+  }, [id]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -35,21 +40,32 @@ const Pago = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Validación mejorada
     if (datosTarjeta.numero.length !== 16 || 
         datosTarjeta.cvv.length !== 3 || 
         !datosTarjeta.vencimiento ||
-        !datosTarjeta.direccion) { // Validación del nuevo campo
+        !datosTarjeta.direccion) {
       alert('Por favor complete todos los campos correctamente');
       return;
     }
-    setPagoCompletado(true);
+
+    try {
+      // Aquí podrías hacer una petición POST para procesar el pago
+      // await fetch('tu-endpoint-de-pagos', { method: 'POST', ... });
+      
+      setPagoCompletado(true);
+    } catch (err) {
+      setError('Error al procesar el pago');
+    }
   };
 
+  if (error) {
+    return <div className="error-message">{error}</div>;
+  }
+
   if (!taller) {
-    return <div className="taller-no-encontrado">Taller no encontrado</div>;
+    return <div className="loading">Cargando...</div>;
   }
 
   if (pagoCompletado) {
@@ -58,10 +74,9 @@ const Pago = () => {
         <h2>¡Pago Completado!</h2>
         <div className="resumen-detalle">
           <h3>Resumen de la transacción</h3>
-          <p><strong>Taller:</strong> {taller.title}</p>
-          <p><strong>Instructor:</strong> {taller.instructor}</p>
-          <p><strong>Fecha:</strong> {taller.date}</p>
-          <p><strong>Monto:</strong> {taller.precio}</p>
+          <p><strong>Taller:</strong> {taller.nombre}</p>
+          <p><strong>Fecha:</strong> {taller.fecha_inicio}</p>
+          <p><strong>Monto:</strong> Q{taller.precio}</p>
           <p><strong>Dirección de cobro:</strong> {datosTarjeta.direccion}</p>
           <p><strong>N° de Tarjeta:</strong> **** **** **** {datosTarjeta.numero.slice(-4)}</p>
           <p><strong>Fecha de transacción:</strong> {new Date().toLocaleDateString()}</p>
@@ -78,16 +93,14 @@ const Pago = () => {
       <h2>Confirmación de Pago</h2>
       
       <div className="info-taller">
-        <h3>{taller.title}</h3>
-        <p><strong>Instructor:</strong> {taller.instructor}</p>
-        <p><strong>Fecha:</strong> {taller.date}</p>
-        <p><strong>Total a pagar:</strong> {taller.precio}</p>
+        <h3>{taller.nombre}</h3>
+        <p><strong>Fecha:</strong> {taller.fecha_inicio}</p>
+        <p><strong>Total a pagar:</strong> Q{taller.precio}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="formulario-pago">
         <h3>Información de pago</h3>
         
-        {/* Nuevo campo de dirección */}
         <div className="form-group">
           <label>Dirección de cobro</label>
           <input
