@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext'; // Ajusta la ruta si es necesario
+import font from '../font.jfif'; 
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -15,8 +16,27 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard">
-      <h1>Bienvenido, {user?.name || user?.email || 'Usuario'}</h1>
-      <p>Aquí podrás ver y gestionar tus talleres inscritos.</p>
+      <h1>Bienvenido a MasterCook Academy, {user?.name || user?.email || 'Usuario'}</h1>
+      <p>tu plataforma de aprendizaje culinario donde chefs 
+          profesionales y entusiastas de la cocina se unen para compartir conocimiento. 
+          Ofrecemos talleres especializados, cursos interactivos y una comunidad 
+          apasionada por la gastronomía.</p>
+        <div style={{ margin: '25px 0' }}>
+          <img 
+            src={font} 
+            alt="font"
+            style={{ 
+              maxWidth: '100%',
+              height: 'auto',
+              borderRadius: '8px',
+              boxShadow: '0 4px 8px rgba(0,0,0,0.2)',
+              maxHeight: '300px'  
+            }}
+          />
+          <p style={{ marginTop: '10px', fontStyle: 'italic' }}>
+            Nuestros chefs en acción
+          </p>
+        </div>
       <button 
         onClick={logout}
         className="btn btn-danger"

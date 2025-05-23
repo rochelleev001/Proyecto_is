@@ -195,7 +195,12 @@ body::before {
   max-height: 50px; /* Controla el tamaño máximo */
 }
 
-
+img {
+  transition: transform 0.3s ease;
+}
+img:hover {
+  transform: scale(1.02);
+}
 /* ================ PAGINA DE HOME ================*/
 .home-header {
   text-align: center;
