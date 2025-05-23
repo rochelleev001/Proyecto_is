@@ -368,8 +368,9 @@ body::before {
   justify-content: space-between; /* Espacio equidistante */
 }
 
-.btn-regresar {
+.btn-regresar { /*boton regresar en detalle taller*/
   background-color: #6c757d !important;
+  margin-left: 20;
 }
 
 .btn-pagar {   /* este es el boton de ver detalle*/
@@ -445,15 +446,17 @@ body::before {
 .btn-confirmar {
   background-color: #28a745 !important;
   color: rgb(0, 0, 0) !important;
+  margin-left: 250px;
 }
 
 .btn-confirmar:hover {
   background-color: #218838 !important;
 }
 
-.btn-cancelar {
-  background-color: #6c757d !important;
+.btn-cancelar { /*boton regresar en la ventana emergente de confirmacion de reserva*/
+  background-color: #6c757d!important;
   color: rgb(0, 0, 0) !important;
+  margin-left: 10px; 
 }
 
 .btn-cancelar:hover {
@@ -601,8 +604,9 @@ body::before {
 }
 
 .btn-reservar {
-  background-color: #b33838;
+  background-color: #28a745;
   color: hwb(0 0% 100%);
+  margin-left: 480px;
 }
 
 
@@ -612,7 +616,7 @@ body::before {
 }
 
 .btn-regresar:hover {
-  background-color: #5a6268;
+  background-color: #0061ac;
 }
 
 .btn-pagar:hover {
