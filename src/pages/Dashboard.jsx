@@ -17,9 +17,10 @@ const Dashboard = () => {
   return (
     <div className="dashboard">
       <h1>Bienvenido a MasterCook Academy, {user?.name || user?.email || 'Usuario'}</h1>
-      <p>tu plataforma de aprendizaje culinario donde chefs 
+      <p style={{ marginTop: '10px', fontStyle: 'italic' }}>Tu plataforma de aprendizaje culinario donde chefs 
           profesionales y entusiastas de la cocina se unen para compartir conocimiento. 
-          Ofrecemos talleres especializados, cursos interactivos y una comunidad 
+          </p>
+      <p style={{ marginTop: '10px', fontStyle: 'italic' }}>Ofrecemos talleres especializados, cursos interactivos y una comunidad 
           apasionada por la gastronomía.</p>
         <div style={{ margin: '25px 0' }}>
           <img 
