@@ -12,7 +12,7 @@ const TallerDetalle = () => {
   useEffect(() => {
     const fetchTaller = async () => {
       try {
-        const response = await fetch(`http://localhost:5002/talleres/${id}`);
+        const response = await fetch(`https://microservicio-taller-660835726359.northamerica-northeast1.run.app/talleres/${id}`);
         if (!response.ok) {
           throw new Error('Taller no encontrado');
         }

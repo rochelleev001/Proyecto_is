@@ -15,10 +15,10 @@ const Talleres = () => {
         setIsLoading(true);
         setError(null);
         
-        const url =
-          filtroCategoria === 'Todas'
-            ? 'http://localhost:5002/talleres'
-            : `http://localhost:5002/talleres?categoria=${encodeURIComponent(filtroCategoria)}`;
+        // Reemplaza las URLs locales por:
+        const url = filtroCategoria === 'Todas'
+          ? 'https://microservicio-taller-660835726359.northamerica-northeast1.run.app/talleres'
+          : `https://microservicio-taller-660835726359.northamerica-northeast1.run.app/talleres?categoria=${encodeURIComponent(filtroCategoria)}`;
 
         const response = await fetch(url);
         

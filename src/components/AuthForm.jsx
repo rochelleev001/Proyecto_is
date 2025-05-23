@@ -33,9 +33,10 @@ const AuthForm = ({ type }) => {
     }
 
     // 👇 Código real para cuando está corriendo el backend
+  // Por esto:
     const url = type === 'register'
-      ? 'http://localhost:5001/register'
-      : 'http://localhost:5001/login';
+      ? 'https://microservicioauth-production.up.railway.app/register'
+      : 'https://microservicioauth-production.up.railway.app/login' ;
 
     const payload = type === 'register'
       ? { name: formData.name, email: formData.email, password: formData.password }
