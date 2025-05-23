@@ -171,6 +171,29 @@ body::before {
   margin-right: 30px; /* Espacio entre logo y enlaces */
   height: 100%;
 }
+/* Header público */
+.public-header {
+  background-color: #343a40;
+  padding: 15px 0;
+  width: 100%;
+  position: relative;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70px; /* Ajusta según necesites */
+}
+
+.public-header .logo-container {
+  height: 100%;
+}
+
+.public-header .navbar-logo {
+  height: 100%;
+  width: auto;
+  max-height: 50px; /* Controla el tamaño máximo */
+}
+
 
 /* ================ PAGINA DE HOME ================*/
 .home-header {

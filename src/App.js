@@ -9,6 +9,7 @@ import Pago from './pages/Pago';
 import videoFondo from './Pinterest.mp4';
 import Talleres from './pages/Talleres';
 import Reservas from './pages/Reservas';
+import LogoMastercook from './LogoMastercook.png'; 
 
 function App() {
   const { isAuthenticated } = useAuth();
@@ -16,7 +17,7 @@ function App() {
 
   // Mostrar video SOLO en estas rutas
   const mostrarVideoFondo = ['/login', '/register', '/'].includes(location.pathname);
-
+  const esRutaPublica = ['/login', '/register', '/'].includes(location.pathname); 
   return (
     <>
       {/* Video de fondo (solo en login/register/inicio) */}
@@ -35,6 +36,17 @@ function App() {
 
       <div className="content-wrapper">
         <div className="App">
+          {esRutaPublica && !isAuthenticated && (
+            <header className="public-header">
+              <div className="logo-container">
+                <img 
+                  src={LogoMastercook} 
+                  alt="MasterCook Academy" 
+                  className="navbar-logo"
+                />
+              </div>
+            </header>
+          )}
           {/* Mostrar navbar solo en páginas autenticadas */}
           {isAuthenticated && <Navbar />}
           
