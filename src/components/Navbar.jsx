@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext'; // Importa el contexto de autenticación
+import LogoMastercook from '../LogoMastercook.png'; 
 
 const Navbar = () => {
   // Obtiene el estado de autenticación y funciones del contexto
@@ -7,9 +8,13 @@ const Navbar = () => {
 
   return (
     <div className="header-container">
-      {/* Título principal que siempre se muestra */}
-      <h1 className="main-title">MasterCook Academy</h1>
-      
+              <div className="logo-container">
+                <img 
+                  src={LogoMastercook} 
+                  alt="MasterCook Academy" 
+                  className="navbar-logo"
+                />
+              </div>
       {/* Barra de navegación principal */}
       <nav className="navbar navbar-expand-lg navbar-dark">
         <div className="container">

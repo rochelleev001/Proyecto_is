@@ -8,7 +8,7 @@ import TallerDetalle from './pages/TallerDetalle';
 import Pago from './pages/Pago'; // 1. Importa el nuevo componente
 import videoFondo from './Pinterest.mp4';
 import Talleres from './pages/Talleres'; // 👈 Nuevo componente de talleres
-
+import Reservas from './pages/Reservas'; 
 
 
 function App() {
@@ -41,6 +41,10 @@ function App() {
               <Route 
                 path="/pago/:id" 
                 element={isAuthenticated ? <Pago /> : <Navigate to="/login" />} 
+              />
+              <Route 
+                path="/my-bookings" 
+                element={isAuthenticated ? <Reservas /> : <Navigate to="/login" />} 
               />
               
               {/* 3. Ruta comodín para manejar páginas no encontradas */}

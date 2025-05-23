@@ -23,7 +23,9 @@ body::before {
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 0 15px;
+  display: flex;
+
 }
 
 /*================ POSIBLEMENTE AUTH ================*/
@@ -64,7 +66,7 @@ body::before {
   box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
   outline: none;
 }
-
+  /*botones login y register*/
 .btn {
   padding: 10px 20px;
   border: none;
@@ -90,10 +92,14 @@ body::before {
 }
 
 .header-container {
-  padding-top: 5px; 
+  padding-top: 50px; 
   background-color: #343a40;
   position: relative;
+  min-height: 70px;
   z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
 }
 
 .main-title {
@@ -110,26 +116,34 @@ body::before {
 /*================ BARRA DE NAVEGACION ================ */
 .navbar {
   background-color: #343a40 !important;
-  padding: 0.2rem 0.5rem !important; 
-  margin-top: -8px; 
+  padding: 0.5rem 1rem !important; 
+ /* margin-top: -8px; */
+  min-height: 40px;
   position: relative;
-  z-index: 10;
+  z-index: 90;
   min-height: 30px !important; 
+  margin-top: 0 !important;
+  display: flex;
+  width: 100%;
 }
 
 .navbar-nav {
   gap: 0.5rem; /* Espacio reducido entre elementos */
-  margin-top: 0; 
+  margin-top: 20px; 
   align-items: center;
+  flex-grow: 1;
+  margin-left: 20px; 
 }
 
 .nav-link {
   color: white !important;
-  padding: 0.3rem 0.8rem !important; 
+  padding: 0.5rem 1rem !important; 
   border-radius: 4px;
   transition: all 0.2s ease;
   margin: 0;
   font-size: 0.9rem; 
+  gap: 20px;
+  
 }
 
 .nav-link:hover {
@@ -143,7 +157,27 @@ body::before {
   background-color: #495057 !important;
   font-weight: 500;
 }
-
+/* Estilos para el logo */
+.navbar-logo {
+  width: 50px;
+  height: 70px;
+  max-height: none; /* Controla qué tan "alto" puede ser */
+  object-fit: contain;
+  margin:  0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.logo-container {
+  /*background-color: #343a40;*/
+  text-align: center;
+  padding: 10px 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  margin-right: 30px; /* Espacio entre logo y enlaces */
+  height: 60px;
+}
 
 /* ================ PAGINA DE HOME ================*/
 .home-header {
@@ -470,6 +504,7 @@ body::before {
   padding: 2rem;
   color: #fff;
   background-color: rgba(0, 0, 0, 0.6);
+  margin: 40px auto;
 }
 
 .titulo-pagina {
@@ -865,4 +900,76 @@ body::before {
 .skeleton-line,
 .skeleton-button {
   animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+
+/*==========reservas========*/
+
+/* Estilos específicos para Reservas */
+.reserva-card {
+  cursor: pointer;
+  transition: transform 0.3s;
+  
+}
+
+.reserva-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  
+}
+
+.reserva-status {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.status-badge {
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.status-badge.pagado {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-badge.pendiente {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status-badge.confirmada {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
+.status-badge.completada {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-badge.cancelada {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.search-box {
+  position: relative;
+  flex-grow: 1;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 15px 10px 40px;
+}
+
+.search-box i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7f8c8d;
 }
