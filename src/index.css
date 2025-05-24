@@ -192,7 +192,7 @@ body::before {
 .public-header .navbar-logo {
   height: 100%;
   width: auto;
-  max-height: 50px; /* Controla el tamaño máximo */
+  max-height: 80px; /* Controla el tamaño máximo */
 }
 
 img {
