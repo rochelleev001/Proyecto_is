@@ -1,0 +1,15 @@
+
+# Ejecutar TODAS las pruebas (los 3 tipos)
+npx playwright test --headed
+
+# Ejecutar solo pruebas funcionales
+npx playwright test --project=functional
+
+# Ejecutar solo pruebas de performance  
+npx playwright test --project=performance
+
+# Ejecutar solo pruebas de seguridad
+npx playwright test --project=security
+
+# Ejecutar reporte 
+npx playwright show-report

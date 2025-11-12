@@ -1,0 +1,83 @@
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_escuela_cocina
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: escuela_cocina
+      MYSQL_USER: usuario
+      MYSQL_PASSWORD: password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+    
+
+  auth:
+    build: ./auth
+    container_name: auth_service
+    ports:
+      - "5001:5000"
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306 
+      DB_USER: usuario
+      DB_PASSWORD: password
+      DB_NAME: escuela_cocina
+      
+    depends_on:
+      mysql:
+        condition: service_healthy
+    
+
+  talleres:
+    build: ./talleres
+    container_name: talleres_service
+    ports:
+      - "5002:5000"
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306 
+      DB_USER: usuario
+      DB_PASSWORD: password
+      DB_NAME: escuela_cocina
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  reservas:
+    build: ./reservas
+    container_name: reservas_service
+    ports:
+      - "5003:5000"
+    environment:
+      DB_HOST: mysql
+      DB_USER: usuario
+      DB_PASSWORD: password
+      DB_NAME: escuela_cocina
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  pagos:
+    build: ./pagos
+    container_name: pagos_service
+    ports:
+      - "5004:5000"
+    environment:
+      DB_HOST: mysql
+      DB_USER: usuario
+      DB_PASSWORD: password
+      DB_NAME: escuela_cocina
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
